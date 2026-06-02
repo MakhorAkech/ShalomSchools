@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Shalom Schools | Inspiring Excellence</title>
+<meta name="description" content="Shalom Schools – Best Junior Secondary School in Naromoru, Kenya. CBC Curriculum, Boarding Facilities, Christian Values, Affordable Quality Education.">
+<meta name="keywords" content="Best Junior Secondary School Naromoru, CBC School Kenya, Boarding School Naromoru, Affordable School Kenya, Christian School Kenya, Quality Education Naromoru">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700;800&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --red: #D61F26;
+    --red-dark: #a8181e;
+    --teal: #0F7C8A;
+    --teal-light: #13909f;
+    --teal-pale: #e8f5f7;
+    --gold: #F4C542;
+    --gold-dark: #d4a730;
+    --white: #FFFFFF;
+    --off-white: #F9FAFB;
+    --gray-100: #F3F4F6;
+    --gray-200: #E5E7EB;
+    --gray-600: #4B5563;
+    --gray-800: #1F2937;
+    --shadow-sm: 0 2px 8px rgba(0,0,0,.06);
+    --shadow-md: 0 6px 24px rgba(0,0,0,.10);
+    --shadow-lg: 0 16px 48px rgba(0,0,0,.14);
+    --radius: 16px;
+    --radius-sm: 8px;
+  }
+
+  *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth;font-size:16px}
+  body{font-family:'DM Sans',sans-serif;color:var(--gray-800);background:var(--white);overflow-x:hidden}
+
+  /* ── TYPOGRAPHY ── */
+  h1,h2,h3,h4{font-family:'Playfair Display',serif;line-height:1.18}
+  h1{font-size:clamp(2.4rem,5vw,3.8rem);font-weight:800}
+  h2{font-size:clamp(1.8rem,3.5vw,2.8rem);font-weight:700}
+  h3{font-size:1.3rem;font-weight:600}
+  p{line-height:1.75;color:var(--gray-600)}
+
+  /* ── UTILITIES ── */
+  .container{max-width:1180px;margin:0 auto;padding:0 24px}
+  .section{padding:96px 0}
+  .section-alt{background:var(--off-white)}
+  .tag{display:inline-block;background:var(--gold);color:#7a5200;font-size:.72rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:4px 14px;border-radius:100px;margin-bottom:16px}
+  .tag-teal{background:var(--teal-pale);color:var(--teal)}
+  .section-title{margin-bottom:56px;text-align:center}
+  .section-title p{max-width:620px;margin:12px auto 0}
+  .flex{display:flex;gap:24px}
+  .grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:32px}
+  .grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+  .grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:24px}
+  @media(max-width:900px){.grid-3,.grid-4{grid-template-columns:repeat(2,1fr)}.grid-2{grid-template-columns:1fr}}
+  @media(max-width:580px){.grid-3,.grid-4{grid-template-columns:1fr}}
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp{from{opacity:0;transform:translateY(32px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes fadeIn{from{opacity:0}to{opacity:1}}
+  @keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.04)}}
+  @keyframes scrollX{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .fade-up{opacity:0;transform:translateY(32px);transition:opacity .6s ease,transform .6s ease}
+  .fade-up.visible{opacity:1;transform:translateY(0)}
+
+  /* ── NAVBAR ── */
+  #navbar{position:fixed;top:0;left:0;right:0;z-index:999;padding:0 24px;transition:background .35s,box-shadow .35s;height:72px;display:flex;align-items:center}
+  #navbar.scrolled{background:rgba(255,255,255,.97);box-shadow:0 2px 16px rgba(0,0,0,.1)}
+  #navbar .nav-inner{display:flex;align-items:center;justify-content:space-between;width:100%;max-width:1180px;margin:0 auto}
+  .nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+  .nav-logo .logo img {width:80px;height:80px;background:linear-gradient(135deg,var(--red),var(--red-dark));border-radius:50%;display:flex;align-items:center;justify-content:left;font-family:'Playfair Display',serif;color:#fff;font-size:1.05rem;font-weight:800;box-shadow:0 4px 14px rgba(214,31,38,.4)}
+  .nav-logo-text{display:flex;flex-direction:column;line-height:1.1}
+  .nav-logo-text strong{font-family:'Playfair Display',serif;font-size:.95rem;color:var(--gray-800)}
+  .nav-logo-text span{font-size:.7rem;color:var(--teal);font-weight:600;letter-spacing:.04em}
+  #navbar.scrolled .nav-logo-text strong{color:var(--gray-800)}
+  #navbar:not(.scrolled) .nav-logo-text strong{color:#fff}
+  #navbar:not(.scrolled) .nav-logo-text span{color:var(--gold)}
+  nav ul{list-style:none;display:flex;gap:8px}
+  nav ul li a{text-decoration:none;font-size:.88rem;font-weight:500;padding:8px 14px;border-radius:8px;transition:background .2s,color .2s}
+  #navbar.scrolled nav ul li a{color:var(--gray-800)}
+  #navbar.scrolled nav ul li a:hover{background:var(--gray-100);color:var(--teal)}
+  #navbar:not(.scrolled) nav ul li a{color:rgba(255,255,255,.92)}
+  #navbar:not(.scrolled) nav ul li a:hover{background:rgba(255,255,255,.15)}
+  .nav-cta{background:var(--gold)!important;color:#7a5200!important;font-weight:700!important;padding:9px 20px!important;border-radius:10px!important}
+  .nav-cta:hover{background:var(--gold-dark)!important;transform:translateY(-1px)}
+  .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px}
+  .hamburger span{width:24px;height:2px;background:#fff;border-radius:2px;transition:.3s}
+  #navbar.scrolled .hamburger span{background:var(--gray-800)}
+  @media(max-width:768px){nav ul{display:none}nav ul.open{display:flex;flex-direction:column;position:fixed;top:72px;left:0;right:0;background:#fff;padding:24px;box-shadow:var(--shadow-lg);gap:4px}.hamburger{display:flex}nav ul.open li a{color:var(--gray-800)!important;display:block;padding:12px 16px;border-radius:10px}nav ul.open li a:hover{background:var(--gray-100)}}
+
+  /* ── HERO ── */
+  #hero{position:relative;min-height:100vh;display:flex;align-items:center;overflow:hidden;background:#0a1a1c}
+  .hero-bg{position:absolute;inset:0;background:
+    linear-gradient(160deg,rgba(15,124,138,.92) 0%,rgba(10,26,28,.75) 45%,rgba(214,31,38,.6) 100%);
+    z-index:1}
+  .hero-pattern{position:absolute;inset:0;z-index:0;background-image:
+    radial-gradient(circle at 20% 50%,rgba(244,197,66,.12) 0%,transparent 50%),
+    radial-gradient(circle at 80% 20%,rgba(15,124,138,.2) 0%,transparent 40%),
+    url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.03'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E")}
+  .hero-content{position:relative;z-index:2;max-width:1180px;margin:0 auto;padding:0 24px;padding-top:100px}
+  .hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(244,197,66,.15);border:1px solid rgba(244,197,66,.35);color:var(--gold);font-size:.8rem;font-weight:600;padding:6px 18px;border-radius:100px;margin-bottom:28px;animation:fadeIn 1s ease}
+  .hero-badge span{width:8px;height:8px;background:var(--gold);border-radius:50%;animation:pulse 2s infinite}
+  .hero-content h1{color:#fff;max-width:760px;animation:fadeUp .9s ease both .2s;text-shadow:0 2px 20px rgba(0,0,0,.3)}
+  .hero-content h1 em{color:var(--gold);font-style:normal}
+  .hero-sub{color:rgba(255,255,255,.82);font-size:1.12rem;max-width:580px;margin:20px 0 40px;animation:fadeUp .9s ease both .4s}
+  .hero-buttons{display:flex;gap:16px;flex-wrap:wrap;animation:fadeUp .9s ease both .6s}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:14px 28px;border-radius:12px;font-weight:600;font-size:.95rem;text-decoration:none;transition:all .25s;cursor:pointer;border:none;font-family:'DM Sans',sans-serif}
+  .btn-primary{background:var(--red);color:#fff;box-shadow:0 4px 18px rgba(214,31,38,.4)}
+  .btn-primary:hover{background:var(--red-dark);transform:translateY(-2px);box-shadow:0 8px 28px rgba(214,31,38,.45)}
+  .btn-outline{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4);backdrop-filter:blur(8px)}
+  .btn-outline:hover{background:rgba(255,255,255,.22);transform:translateY(-2px)}
+  .btn-gold{background:var(--gold);color:#5a3d00;box-shadow:0 4px 18px rgba(244,197,66,.4)}
+  .btn-gold:hover{background:var(--gold-dark);transform:translateY(-2px)}
+  .btn-teal{background:var(--teal);color:#fff;box-shadow:0 4px 18px rgba(15,124,138,.4)}
+  .btn-teal:hover{background:var(--teal-light);transform:translateY(-2px)}
+  .hero-stats{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:rgba(255,255,255,.1);border-radius:16px;overflow:hidden;margin-top:72px;animation:fadeUp .9s ease both .8s}
+  .hero-stat{background:rgba(255,255,255,.06);backdrop-filter:blur(12px);padding:24px;text-align:center}
+  .hero-stat strong{display:block;font-family:'Playfair Display',serif;font-size:2rem;color:var(--gold);font-weight:800}
+  .hero-stat span{font-size:.8rem;color:rgba(255,255,255,.7);font-weight:500}
+  @media(max-width:768px){.hero-stats{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:480px){.hero-stats{grid-template-columns:1fr}}
+
+  /* ── ABOUT ── */
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center}
+  .about-visual{position:relative}
+  .about-card-main{background:linear-gradient(135deg,var(--teal),var(--teal-light));border-radius:24px;padding:48px 40px;color:#fff;position:relative;overflow:hidden}
+  .about-card-main::before{content:'';position:absolute;top:-40px;right:-40px;width:160px;height:160px;background:rgba(255,255,255,.07);border-radius:50%}
+  .about-card-main::after{content:'';position:absolute;bottom:-30px;left:-30px;width:120px;height:120px;background:rgba(244,197,66,.15);border-radius:50%}
+  .about-card-main h3{font-size:1.5rem;color:#fff;margin-bottom:16px;position:relative;z-index:1}
+  .about-card-main p{color:rgba(255,255,255,.85);position:relative;z-index:1}
+  .about-accent-card{background:var(--gold);border-radius:16px;padding:28px;margin-top:20px;display:flex;gap:16px;align-items:flex-start}
+  .about-accent-card .icon{width:44px;height:44px;background:rgba(0,0,0,.1);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.4rem;flex-shrink:0}
+  .about-accent-card h4{color:#5a3d00;font-size:.95rem;margin-bottom:4px}
+  .about-accent-card p{color:#7a5500;font-size:.88rem;line-height:1.5}
+  .values-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:32px}
+  .value-chip{background:var(--teal-pale);color:var(--teal);border-radius:10px;padding:10px 14px;font-size:.85rem;font-weight:600;text-align:center;border:1px solid rgba(15,124,138,.15)}
+  @media(max-width:900px){.about-grid{grid-template-columns:1fr}.values-grid{grid-template-columns:repeat(2,1fr)}}
+
+  /* ── ACADEMICS ── */
+  .subject-card{background:#fff;border-radius:var(--radius);padding:32px;border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);transition:all .3s;position:relative;overflow:hidden}
+  .subject-card::before{content:'';position:absolute;top:0;left:0;right:0;height:4px;background:linear-gradient(90deg,var(--teal),var(--red))}
+  .subject-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:transparent}
+  .subject-icon{width:52px;height:52px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:1.5rem;margin-bottom:18px}
+  .icon-teal{background:var(--teal-pale)}
+  .icon-red{background:#fdeced}
+  .icon-gold{background:#fdf8e8}
+  .stat-counter{display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--red),var(--red-dark));color:#fff;border-radius:var(--radius);padding:40px 24px;text-align:center}
+  .stat-counter strong{font-family:'Playfair Display',serif;font-size:3rem;font-weight:800;color:#fff;line-height:1}
+  .stat-counter span{color:var(--gold);font-size:.85rem;font-weight:600;margin-top:10px}
+  .stat-counter.teal{background:linear-gradient(135deg,var(--teal),var(--teal-light))}
+  .stat-counter.gold{background:linear-gradient(135deg,var(--gold-dark),var(--gold))}
+  .stat-counter.gold strong,.stat-counter.gold span{color:#3d2900}
+
+  /* ── WHY CHOOSE US ── */
+  .why-card{background:#fff;border-radius:var(--radius);padding:32px;text-align:center;border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);transition:all .3s}
+  .why-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg);border-color:var(--teal);background:linear-gradient(to bottom,#fff,var(--teal-pale))}
+  .why-icon{width:64px;height:64px;border-radius:18px;margin:0 auto 20px;display:flex;align-items:center;justify-content:center;font-size:1.8rem;background:linear-gradient(135deg,var(--teal-pale),rgba(15,124,138,.1))}
+  .why-card:hover .why-icon{background:linear-gradient(135deg,var(--teal),var(--teal-light));transform:scale(1.08)}
+  .why-card h3{margin-bottom:10px;font-size:1.05rem}
+  .why-card p{font-size:.875rem}
+
+  /* ── BOARDING ── */
+  .boarding-grid{display:grid;grid-template-columns:3fr 2fr;gap:48px;align-items:center}
+  .boarding-feature{display:flex;gap:20px;padding:24px;border-radius:14px;background:#fff;border:1px solid var(--gray-200);margin-bottom:16px;box-shadow:var(--shadow-sm);transition:all .3s}
+  .boarding-feature:hover{border-color:var(--teal);box-shadow:var(--shadow-md)}
+  .bf-icon{width:48px;height:48px;border-radius:12px;background:var(--teal-pale);display:flex;align-items:center;justify-content:center;font-size:1.3rem;flex-shrink:0}
+  .bf-text h4{color:var(--gray-800);margin-bottom:4px}
+  .bf-text p{font-size:.875rem}
+  .boarding-promo{background:linear-gradient(145deg,var(--teal),#0a5560);border-radius:24px;padding:48px 36px;color:#fff;text-align:center}
+  .boarding-promo h3{color:#fff;font-size:1.8rem;margin-bottom:16px}
+  .boarding-promo p{color:rgba(255,255,255,.82);margin-bottom:28px}
+  @media(max-width:900px){.boarding-grid{grid-template-columns:1fr}}
+
+  /* ── GALLERY ── */
+  .gallery-masonry{columns:3;gap:16px}
+  .gallery-item{break-inside:avoid;margin-bottom:16px;border-radius:14px;overflow:hidden;cursor:pointer;position:relative}
+  .gallery-item .gallery-inner{aspect-ratio:4/3;overflow:hidden;border-radius:14px;background:var(--gray-200)}
+  .gallery-item:nth-child(3n+2) .gallery-inner{aspect-ratio:3/4}
+  .gallery-item:nth-child(5n) .gallery-inner{aspect-ratio:16/9}
+  .gallery-placeholder{width:100%;height:100%;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:10px;background:linear-gradient(135deg,var(--teal-pale),var(--gray-200));color:var(--teal);font-size:.8rem;font-weight:600;text-align:center;padding:16px}
+  .gallery-placeholder span{font-size:2.5rem}
+  .gallery-item .overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,26,28,.8),transparent);opacity:0;transition:.3s;border-radius:14px;display:flex;align-items:flex-end;padding:20px}
+  .gallery-item:hover .overlay{opacity:1}
+  .gallery-item:hover .gallery-inner{transform:scale(1.03);transition:.3s}
+  .overlay p{color:#fff;font-size:.82rem;font-weight:600}
+  @media(max-width:768px){.gallery-masonry{columns:2}}
+  @media(max-width:480px){.gallery-masonry{columns:1}}
+
+  /* ── ADMISSIONS ── */
+  .admissions-layout{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start}
+  .form-card{background:#fff;border-radius:24px;padding:40px;box-shadow:var(--shadow-lg);border:1px solid var(--gray-200)}
+  .form-card h3{margin-bottom:24px;color:var(--teal)}
+  .form-group{margin-bottom:20px}
+  .form-group label{display:block;font-size:.85rem;font-weight:600;color:var(--gray-800);margin-bottom:8px}
+  .form-group input,.form-group select,.form-group textarea{width:100%;padding:13px 16px;border:1.5px solid var(--gray-200);border-radius:10px;font-family:'DM Sans',sans-serif;font-size:.9rem;color:var(--gray-800);transition:border .2s,box-shadow .2s;background:#fff}
+  .form-group input:focus,.form-group select:focus,.form-group textarea:focus{outline:none;border-color:var(--teal);box-shadow:0 0 0 3px rgba(15,124,138,.12)}
+  .form-group textarea{min-height:100px;resize:vertical}
+  .form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .admission-info{padding-top:12px}
+  .info-step{display:flex;gap:20px;margin-bottom:32px;align-items:flex-start}
+  .step-num{width:44px;height:44px;background:linear-gradient(135deg,var(--teal),var(--teal-light));color:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1rem;flex-shrink:0;font-family:'Playfair Display',serif}
+  .step-content h4{color:var(--gray-800);margin-bottom:4px}
+  .step-content p{font-size:.875rem}
+  @media(max-width:900px){.admissions-layout{grid-template-columns:1fr}.form-row{grid-template-columns:1fr}}
+
+  /* ── TESTIMONIALS ── */
+  .testimonials-track{display:flex;gap:24px;overflow-x:auto;padding-bottom:16px;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch}
+  .testimonials-track::-webkit-scrollbar{height:4px}
+  .testimonials-track::-webkit-scrollbar-track{background:var(--gray-100);border-radius:2px}
+  .testimonials-track::-webkit-scrollbar-thumb{background:var(--teal);border-radius:2px}
+  .testimonial-card{min-width:340px;background:#fff;border-radius:var(--radius);padding:36px;border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);scroll-snap-align:start;flex-shrink:0}
+  .stars{color:var(--gold);font-size:1.1rem;margin-bottom:16px;letter-spacing:2px}
+  .testimonial-card blockquote{font-size:.92rem;line-height:1.75;color:var(--gray-600);font-style:italic;margin-bottom:24px}
+  .testimonial-author{display:flex;align-items:center;gap:12px}
+  .author-avatar{width:44px;height:44px;border-radius:50%;background:linear-gradient(135deg,var(--teal),var(--red));display:flex;align-items:center;justify-content:center;color:#fff;font-weight:700;font-size:1rem;font-family:'Playfair Display',serif}
+  .author-info strong{display:block;font-size:.9rem;color:var(--gray-800)}
+  .author-info span{font-size:.78rem;color:var(--teal);font-weight:500}
+
+  /* ── FAQ ── */
+  .faq-item{border-bottom:1px solid var(--gray-200)}
+  .faq-q{width:100%;display:flex;align-items:center;justify-content:space-between;padding:22px 0;background:none;border:none;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;font-size:1rem;font-weight:600;color:var(--gray-800);gap:16px}
+  .faq-q .arrow{width:28px;height:28px;border-radius:50%;background:var(--gray-100);display:flex;align-items:center;justify-content:center;font-size:.8rem;transition:.3s;flex-shrink:0}
+  .faq-q[aria-expanded="true"] .arrow{background:var(--teal);color:#fff;transform:rotate(180deg)}
+  .faq-a{max-height:0;overflow:hidden;transition:max-height .4s ease}
+  .faq-a-inner{padding:0 0 22px;color:var(--gray-600);font-size:.92rem;line-height:1.75}
+
+  /* ── NEWS ── */
+  .news-card{background:#fff;border-radius:var(--radius);border:1px solid var(--gray-200);box-shadow:var(--shadow-sm);overflow:hidden;transition:all .3s}
+  .news-card:hover{transform:translateY(-6px);box-shadow:var(--shadow-lg)}
+  .news-img{height:180px;background:linear-gradient(135deg,var(--teal-pale),var(--gray-200));display:flex;align-items:center;justify-content:center;font-size:3rem}
+  .news-body{padding:24px}
+  .news-date{font-size:.75rem;color:var(--teal);font-weight:600;text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px}
+  .news-body h3{font-size:1.05rem;margin-bottom:10px;color:var(--gray-800)}
+  .news-body p{font-size:.875rem}
+  .read-more{display:inline-flex;align-items:center;gap:6px;color:var(--red);font-weight:600;font-size:.85rem;margin-top:12px;text-decoration:none;transition:gap .2s}
+  .read-more:hover{gap:10px}
+
+  /* ── CONTACT ── */
+  .contact-layout{display:grid;grid-template-columns:1fr 1.4fr;gap:48px}
+  .contact-info-card{background:linear-gradient(145deg,var(--teal),#0a5560);border-radius:24px;padding:40px;color:#fff}
+  .contact-info-card h3{color:#fff;margin-bottom:28px}
+  .contact-item{display:flex;gap:16px;margin-bottom:24px;align-items:flex-start}
+  .ci-icon{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:1.1rem;flex-shrink:0}
+  .ci-text strong{display:block;color:#fff;font-size:.9rem;margin-bottom:3px}
+  .ci-text span{color:rgba(255,255,255,.75);font-size:.85rem}
+  .social-links{display:flex;gap:10px;margin-top:32px;flex-wrap:wrap}
+  .social-link{width:40px;height:40px;background:rgba(255,255,255,.15);border-radius:10px;display:flex;align-items:center;justify-content:center;color:#fff;text-decoration:none;font-size:1rem;transition:background .2s}
+  .social-link:hover{background:var(--gold);color:#5a3d00}
+  .map-placeholder{height:200px;background:rgba(255,255,255,.08);border-radius:14px;margin-top:24px;display:flex;align-items:center;justify-content:center;color:rgba(255,255,255,.5);font-size:.85rem;flex-direction:column;gap:8px;border:1px dashed rgba(255,255,255,.25)}
+  @media(max-width:900px){.contact-layout{grid-template-columns:1fr}}
+
+  /* ── WHATSAPP BUTTON ── */
+  .whatsapp-btn{position:fixed;bottom:32px;right:32px;width:60px;height:60px;background:#25D366;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:1.6rem;text-decoration:none;box-shadow:0 4px 20px rgba(37,211,102,.5);z-index:998;animation:pulse 3s infinite;transition:transform .2s}
+  .whatsapp-btn:hover{transform:scale(1.1)}
+
+  /* ── FOOTER ── */
+  footer{background:#0a1a1c;color:rgba(255,255,255,.75);padding:64px 0 0}
+  .footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr 1.5fr;gap:48px;margin-bottom:48px}
+  .footer-brand .logo img{height:100px;width:150px;font-size:1.15rem;margin-bottom:0px}
+  .footer-brand h3{color:#fff;margin-bottom:10px;font-size:1.3rem}
+  .footer-brand p{font-size:.875rem;margin-bottom:20px}
+  .footer-motto{display:inline-block;background:rgba(244,197,66,.15);color:var(--gold);font-size:.78rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:6px 18px;border-radius:100px;border:1px solid rgba(244,197,66,.3)}
+  footer h4{color:#fff;font-family:'Playfair Display',serif;font-size:1rem;margin-bottom:18px}
+  footer ul{list-style:none}
+  footer ul li{margin-bottom:10px}
+  footer ul li a{color:rgba(255,255,255,.65);text-decoration:none;font-size:.875rem;transition:color .2s}
+  footer ul li a:hover{color:var(--gold)}
+  .newsletter-form{display:flex;gap:8px;margin-top:16px}
+  .newsletter-form input{flex:1;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.15);border-radius:10px;padding:11px 16px;color:#fff;font-family:'DM Sans',sans-serif;font-size:.875rem}
+  .newsletter-form input::placeholder{color:rgba(255,255,255,.4)}
+  .newsletter-form input:focus{outline:none;border-color:var(--teal)}
+  .newsletter-form button{background:var(--teal);color:#fff;border:none;border-radius:10px;padding:11px 20px;font-weight:600;font-size:.85rem;cursor:pointer;font-family:'DM Sans',sans-serif;transition:background .2s}
+  .newsletter-form button:hover{background:var(--teal-light)}
+  .footer-bottom{border-top:1px solid rgba(255,255,255,.08);padding:24px 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+  .footer-bottom p{font-size:.8rem;color:rgba(255,255,255,.45)}
+  .footer-bottom-links{display:flex;gap:20px}
+  .footer-bottom-links a{color:rgba(255,255,255,.45);font-size:.8rem;text-decoration:none;transition:color .2s}
+  .footer-bottom-links a:hover{color:var(--gold)}
+  @media(max-width:900px){.footer-grid{grid-template-columns:1fr 1fr}}
+  @media(max-width:580px){.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column;text-align:center}}
+
+  /* ── SECTION DIVIDERS ── */
+  .wave-divider{line-height:0;overflow:hidden}
+  .wave-divider svg{display:block;width:100%}
+
+  /* ── HIGHLIGHT STRIP ── */
+  .highlight-strip{background:linear-gradient(90deg,var(--red),var(--red-dark));padding:16px 0;overflow:hidden}
+  .strip-inner{display:flex;gap:0;animation:scrollX 30s linear infinite;width:max-content}
+  .strip-item{white-space:nowrap;color:#fff;font-size:.82rem;font-weight:600;padding:0 40px;display:flex;align-items:center;gap:10px}
+  .strip-item::after{content:'✦';color:var(--gold);font-size:.7rem}
+
+  /* page scroll animations */
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .65s ease,transform .65s ease}
+  .reveal.in-view{opacity:1;transform:translateY(0)}
+
+  .logo img {
+    height: 75px;
+    transition: var(--transition);
+}
+
+</style>
+</head>
+<body>
+
+<!-- NAVBAR -->
+<header id="navbar">
+  <div class="nav-inner">
+    <a href="#hero" class="logo">
+      <div class="logo">
+         <img src="logo.png" alt="Shalom Schools Logo">
+            </a></div>
+      <div class="nav-logo-text">
+        <strong>Shalom Schools</strong>
+        <span>Kenya</span>
+      </div>
+    </a>
+    <nav>
+      <ul id="nav-menu">
+        <li><a href="#about">About</a></li>
+        <li><a href="#academics">Academics</a></li>
+        <li><a href="#boarding">Boarding</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#admissions">Admissions</a></li>
+        <li><a href="#contact">Contact</a></li>
+        <li><a href="#admissions" class="nav-cta">Apply Now</a></li>
+      </ul>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-pattern"></div>
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span></span> CBC Accredited Institution · Naromoru, Kenya
+    </div>
+    <h1>Inspiring <em>Excellence</em> Through Quality Education</h1>
+    <p class="hero-sub">Shalom Schools provides quality Junior Secondary education with excellent facilities, skilled teachers, and holistic learner development.</p>
+    <div class="hero-buttons">
+      <a href="#admissions" class="btn btn-primary">Apply Now →</a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+      <a href="#contact" class="btn btn-gold">Contact Us</a>
+    </div>
+    <div class="hero-stats">
+      <div class="hero-stat"><strong class="counter" data-target="45">0</strong><span>Qualified Teachers</span></div>
+      <div class="hero-stat"><strong class="counter" data-target="820">0</strong><span>Students Enrolled</span></div>
+      <div class="hero-stat"><strong class="counter" data-target="350">0</strong><span>Boarding Capacity</span></div>
+      <div class="hero-stat"><strong class="counter" data-target="98">0</strong><span>% Pass Rate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHT STRIP -->
+<div class="highlight-strip">
+  <div class="strip-inner">
+    <span class="strip-item">CBC Curriculum</span>
+    <span class="strip-item">Junior Secondary School</span>
+    <span class="strip-item">Boarding Facilities</span>
+    <span class="strip-item">Religious Values</span>
+    <span class="strip-item">Academic Excellence</span>
+    <span class="strip-item">Safe Environment</span>
+    <span class="strip-item">Admissions Ongoing</span>
+    <span class="strip-item">CBC Curriculum</span>
+    <span class="strip-item">Junior Secondary School</span>
+    <span class="strip-item">Boarding Facilities</span>
+    <span class="strip-item">Religious Values</span>
+    <span class="strip-item">Academic Excellence</span>
+    <span class="strip-item">Safe Environment</span>
+    <span class="strip-item">Admissions Ongoing</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about" class="section">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="about-card-main">
+          <h3>Who We Are</h3>
+          <p>Shalom Schools Naro Moru is an accredited educational institution committed to nurturing academic excellence, discipline, leadership, and Christian values. We provide a supportive and child-friendly learning environment where every learner is empowered to succeed.</p>
+          <div style="margin-top:28px;display:grid;grid-template-columns:1fr 1fr;gap:12px">
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:18px;text-align:center">
+              <div style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);font-weight:800">2008</div>
+              <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-top:4px">Year Established</div>
+            </div>
+            <div style="background:rgba(255,255,255,.12);border-radius:12px;padding:18px;text-align:center">
+              <div style="font-family:'Playfair Display',serif;font-size:1.7rem;color:var(--gold);font-weight:800">A+</div>
+              <div style="font-size:.78rem;color:rgba(255,255,255,.7);margin-top:4px">Accreditation Rating</div>
+            </div>
+          </div>
+        </div>
+        <div class="about-accent-card">
+          <div class="icon">🕊️</div>
+          <div>
+            <h4>Our Motto</h4>
+            <p>"Inspiring Excellence" — We believe every child carries the potential for greatness.</p>
+          </div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="tag">Our Foundation</div>
+        <h2 style="margin-bottom:20px">Nurturing Future Leaders with Purpose</h2>
+        <div style="display:grid;gap:24px;margin-bottom:32px">
+          <div style="padding:22px;background:var(--gray-100);border-radius:14px;border-left:4px solid var(--teal)">
+            <strong style="color:var(--teal);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px">🎯 Mission</strong>
+            <p style="margin:0">To provide affordable, quality, and holistic education that nurtures future leaders.</p>
+          </div>
+          <div style="padding:22px;background:var(--gray-100);border-radius:14px;border-left:4px solid var(--red)">
+            <strong style="color:var(--red);font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;display:block;margin-bottom:6px">🔭 Vision</strong>
+            <p style="margin:0">To become a leading center of academic excellence and character development in Kenya.</p>
+          </div>
+        </div>
+        <h4 style="margin-bottom:16px;font-family:'Playfair Display',serif">Core Values</h4>
+        <div class="values-grid">
+          <div class="value-chip">🌟 Excellence</div>
+          <div class="value-chip">✝️ Religious Values</div>
+          <div class="value-chip">⚖️ Integrity</div>
+          <div class="value-chip">🎖️ Discipline</div>
+          <div class="value-chip">👑 Leadership</div>
+          <div class="value-chip">💡 Innovation</div>
+        </div>
+        <div style="margin-top:32px">
+          <a href="#admissions" class="btn btn-teal">Join Our Family</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ACADEMICS -->
+<section id="academics" class="section section-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag tag-teal">Academics</div>
+      <h2>A Complete Learning Experience</h2>
+      <p>Our CBC-aligned curriculum blends rigorous academics with co-curricular enrichment, preparing learners holistically for life.</p>
+    </div>
+    <div class="grid-3" style="margin-bottom:40px">
+      <div class="subject-card reveal">
+        <div class="subject-icon icon-teal">📐</div>
+        <h3>Mathematics</h3>
+        <p>Building strong numerical reasoning and problem-solving skills using CBC-integrated approaches for real-world application.</p>
+      </div>
+      <div class="subject-card reveal" style="transition-delay:.1s">
+        <div class="subject-icon icon-red">🔬</div>
+        <h3>Sciences</h3>
+        <p>Hands-on laboratory experiments and inquiry-based learning in Biology, Chemistry, and Physics inspire scientific curiosity.</p>
+      </div>
+      <div class="subject-card reveal" style="transition-delay:.2s">
+        <div class="subject-icon icon-gold">📚</div>
+        <h3>Languages</h3>
+        <p>Proficiency in English, Kiswahili, and Foreign languages ensures effective communication across all contexts.</p>
+      </div>
+      <div class="subject-card reveal" style="transition-delay:.1s">
+        <div class="subject-icon icon-teal">💻</div>
+        <h3>Technology & ICT</h3>
+        <p>Modern computer labs equip learners with digital literacy and coding skills critical for the 21st century workplace.</p>
+      </div>
+      <div class="subject-card reveal" style="transition-delay:.2s">
+        <div class="subject-icon icon-red">⚽</div>
+        <h3>Sports & Co-Curricular</h3>
+        <p>Structured sports programs, clubs, and creative arts foster teamwork, talent, and well-rounded character development.</p>
+      </div>
+      <div class="subject-card reveal" style="transition-delay:.3s">
+        <div class="subject-icon icon-gold">🌍</div>
+        <h3>Social Studies & RE</h3>
+        <p>Understanding Kenya's culture, history, and Christian ethics builds responsible citizens with global awareness.</p>
+      </div>
+    </div>
+    <div class="grid-4">
+      <div class="stat-counter reveal"><strong class="counter" data-target="45">0</strong><span>Qualified Teachers</span></div>
+      <div class="stat-counter teal reveal" style="transition-delay:.1s"><strong class="counter" data-target="820">0</strong><span>Students Enrolled</span></div>
+      <div class="stat-counter reveal" style="transition-delay:.2s"><strong class="counter" data-target="350">0</strong><span>Boarding Capacity</span></div>
+      <div class="stat-counter gold reveal" style="transition-delay:.3s"><strong class="counter" data-target="98">0</strong><span>% Pass Rate</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY CHOOSE US -->
+<section id="why" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag">Why Choose Us</div>
+      <h2>Built for Every Learner's Success</h2>
+      <p>We combine academic rigour with a warm, nurturing environment to help every child thrive.</p>
+    </div>
+    <div class="grid-4">
+      <div class="why-card reveal"><div class="why-icon">🧒</div><h3>Child-Friendly Learning</h3><p>Age-appropriate, engaging lessons designed around the CBC learner-centred philosophy.</p></div>
+      <div class="why-card reveal" style="transition-delay:.08s"><div class="why-icon">👩‍🏫</div><h3>Qualified Teachers</h3><p>Passionate, TSC-registered educators with years of CBC experience and continuous training.</p></div>
+      <div class="why-card reveal" style="transition-delay:.16s"><div class="why-icon">🏠</div><h3>Excellent Boarding</h3><p>Clean, secure dormitories with nutritious meals and 24/7 supervision for boarders.</p></div>
+      <div class="why-card reveal" style="transition-delay:.24s"><div class="why-icon">💰</div><h3>Affordable Fees</h3><p>Quality education at competitive rates, with flexible payment plans to suit every family.</p></div>
+      <div class="why-card reveal" style="transition-delay:.08s"><div class="why-icon">🛡️</div><h3>Safe Environment</h3><p>Secured compound, CCTV surveillance, and a strict safeguarding policy protect every learner.</p></div>
+      <div class="why-card reveal" style="transition-delay:.16s"><div class="why-icon">✝️</div><h3>Religious Values</h3><p>Daily devotion, Christian ethics, and moral guidance cultivate character alongside academics.</p></div>
+      <div class="why-card reveal" style="transition-delay:.24s"><div class="why-icon">🏫</div><h3>Modern Facilities</h3><p>Science labs, ICT centre, library, sports grounds, and creative arts studios support learning.</p></div>
+      <div class="why-card reveal" style="transition-delay:.32s"><div class="why-icon">📏</div><h3>Strong Discipline</h3><p>Clear, fair rules and positive reinforcement build responsible, self-motivated learners.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- BOARDING -->
+<section id="boarding" class="section section-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag tag-teal">Boarding Facilities</div>
+      <h2>A Home Away From Home</h2>
+      <p>Our boarding environment is designed to provide comfort, security, and a strong sense of community for all resident learners.</p>
+    </div>
+    <div class="boarding-grid">
+      <div class="reveal">
+        <div class="boarding-feature">
+          <div class="bf-icon">🛏️</div>
+          <div class="bf-text"><h4>Clean Dormitories</h4><p>Spacious, well-ventilated dormitories with comfortable beds, secure lockers, and excellent sanitation facilities maintained daily.</p></div>
+        </div>
+        <div class="boarding-feature">
+          <div class="bf-icon">🍽️</div>
+          <div class="bf-text"><h4>Balanced & Nutritious Meals</h4><p>Three daily meals prepared by qualified cooks, following Kenya's nutritional guidelines to fuel healthy bodies and sharp minds.</p></div>
+        </div>
+        <div class="boarding-feature">
+          <div class="bf-icon">🔒</div>
+          <div class="bf-text"><h4>Safe Boarding Environment</h4><p>24/7 security personnel, CCTV coverage, and strict access control ensure the safety of every boarder around the clock.</p></div>
+        </div>
+        <div class="boarding-feature">
+          <div class="bf-icon">💬</div>
+          <div class="bf-text"><h4>Guidance & Counseling</h4><p>Resident counselors provide emotional support, mentorship, and pastoral care to help every learner navigate challenges confidently.</p></div>
+        </div>
+      </div>
+      <div class="reveal" style="transition-delay:.15s">
+        <div class="boarding-promo">
+          <div style="font-size:3rem;margin-bottom:16px">🏡</div>
+          <h3>Ready to Join Our Boarding Family?</h3>
+          <p>With capacity for 350 boarders, we provide a structured, caring environment that helps learners focus on their studies and grow as individuals.</p>
+          <a href="#admissions" class="btn btn-gold" style="display:inline-flex;margin-bottom:16px">Apply for Boarding →</a>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.6)">📞 Call us: 0702 234 000</p>
+        </div>
+        <div style="background:#fff;border-radius:16px;padding:28px;margin-top:20px;border:1px solid var(--gray-200)">
+          <h4 style="font-family:'Playfair Display',serif;margin-bottom:16px;color:var(--gray-800)">Student Welfare Highlights</h4>
+          <ul style="list-style:none;display:flex;flex-direction:column;gap:10px">
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--gray-600)"><span style="color:var(--teal);font-size:1rem">✓</span> Regular health check-ups on-site</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--gray-600)"><span style="color:var(--teal);font-size:1rem">✓</span> Weekly parent communication updates</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--gray-600)"><span style="color:var(--teal);font-size:1rem">✓</span> Structured evening preps and study time</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--gray-600)"><span style="color:var(--teal);font-size:1rem">✓</span> Weekend recreational activities</li>
+            <li style="display:flex;align-items:center;gap:10px;font-size:.875rem;color:var(--gray-600)"><span style="color:var(--teal);font-size:1rem">✓</span> Spiritual growth through Religious services</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag">Gallery</div>
+      <h2>Life at Shalom Schools</h2>
+      <p>Glimpses of the vibrant, enriching experience that awaits every learner at our beautiful campus.</p>
+    </div>
+    <div class="gallery-masonry reveal">
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>🏫</span>School Buildings</div></div><div class="overlay"><p>Modern classrooms & labs</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>👩‍🎓</span>Graduation Day</div></div><div class="overlay"><p>Celebrating achievement</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>⚽</span>Sports Activities</div></div><div class="overlay"><p>Building teamwork on the field</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>📖</span>Library Time</div></div><div class="overlay"><p>Exploring knowledge</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>🔬</span>Science Lab</div></div><div class="overlay"><p>Hands-on experiments</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>🎤</span>School Events</div></div><div class="overlay"><p>Drama & music performances</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>🙏</span>Morning Assembly</div></div><div class="overlay"><p>Starting the day with purpose</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>💻</span>ICT Lab</div></div><div class="overlay"><p>Digital skills for the future</p></div></div>
+      <div class="gallery-item"><div class="gallery-inner"><div class="gallery-placeholder"><span>🎨</span>Creative Arts</div></div><div class="overlay"><p>Expressing creativity</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ADMISSIONS -->
+<section id="admissions" class="section section-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag" style="background:var(--red);color:#fff">Admissions Open</div>
+      <h2>Admissions & Intake Ongoing</h2>
+      <p>Secure your child's place at Shalom Schools Naro Moru today. Our admissions team is ready to guide you through every step.</p>
+    </div>
+    <div class="admissions-layout">
+      <div class="admission-info reveal">
+        <h3 style="margin-bottom:32px;font-size:1.5rem">How to Join Us</h3>
+        <div class="info-step">
+          <div class="step-num">1</div>
+          <div class="step-content"><h4>Submit Your Application</h4><p>Fill in the online form with your child's details and select the appropriate grade level.</p></div>
+        </div>
+        <div class="info-step">
+          <div class="step-num">2</div>
+          <div class="step-content"><h4>Receive Admission Letter</h4><p>Our admissions office reviews your application and issues an official admission letter within 3–5 working days.</p></div>
+        </div>
+        <div class="info-step">
+          <div class="step-num">3</div>
+          <div class="step-content"><h4>Pay School Fees</h4><p>Follow the payment instructions in your admission letter. Flexible payment plans are available.</p></div>
+        </div>
+        <div class="info-step">
+          <div class="step-num">4</div>
+          <div class="step-content"><h4>Enroll & Begin</h4><p>Report on the opening day with your child's documents and required items. Welcome to the Shalom family!</p></div>
+        </div>
+        <div style="background:var(--teal-pale);border-radius:14px;padding:24px;margin-top:8px;border:1px solid rgba(15,124,138,.2)">
+          <strong style="color:var(--teal);font-size:.88rem;display:block;margin-bottom:8px">📥 Download Resources</strong>
+          <a href="#" class="btn btn-teal" style="font-size:.85rem;padding:10px 20px">Download Admission Letter</a>
+        </div>
+      </div>
+      <div class="form-card reveal" style="transition-delay:.15s">
+        <h3>Student Application Form</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Student First Name</label>
+            <input type="text" placeholder="e.g. Mary">
+          </div>
+          <div class="form-group">
+            <label>Student Last Name</label>
+            <input type="text" placeholder="e.g. Wanjiru">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Date of Birth</label>
+          <input type="date">
+        </div>
+        <div class="form-group">
+          <label>Grade Applying For</label>
+          <select>
+            <option value="">-- Select Grade --</option>
+            <option>P P 1 </option>
+            <option>P P 2 </option>
+            <option>Grade 1</option>
+            <option>Grade 2</option>
+            <option>Grade 3</option>
+            <option>Grade 4</option>
+            <option>Grade 5</option>
+            <option>Grade 6</option>
+            <option>Grade 7</option>
+            <option>Grade 8</option>
+            <option>Grade 9</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Day Scholar or Boarder?</label>
+          <select>
+            <option value="">-- Select --</option>
+            <option>Day Scholar</option>
+            <option>Full Boarder</option>
+          </select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Parent / Guardian Name</label>
+            <input type="text" placeholder="Full name">
+          </div>
+          <div class="form-group">
+            <label>Phone Number</label>
+            <input type="tel" placeholder="07XX XXX XXX">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="yourname@email.com">
+        </div>
+        <div class="form-group">
+          <label>Additional Information / Inquiry</label>
+          <textarea placeholder="Any questions or special requirements…"></textarea>
+        </div>
+        <button class="btn btn-primary" style="width:100%;justify-content:center;font-size:1rem" onclick="alert('Thank you! We will contact you within 24 hours.')">Enroll Today →</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="section">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag tag-teal">Testimonials</div>
+      <h2>What Families Are Saying</h2>
+      <p>Real stories from parents, students, and alumni who have experienced the Shalom difference.</p>
+    </div>
+    <div class="testimonials-track reveal">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The transformation in my daughter since she joined Shalom has been remarkable. The teachers are caring, the discipline is firm but fair, and her grades have improved tremendously. I couldn't be happier with our choice."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">MW</div><div class="author-info"><strong>Mary Wambui</strong><span>Parent – Grade 8</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"Shalom Schools gave me the confidence to believe in myself. The teachers always encouraged me to work harder and the boarding life taught me discipline and independence that I carry with me every day."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">JM</div><div class="author-info"><strong>James Mwangi</strong><span>Alumni – Class of 2023</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"As a parent living far from Naromoru, the boarding facilities give me peace of mind. My son is safe, well-fed, and learning. The school communicates regularly and that builds enormous trust."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">PK</div><div class="author-info"><strong>Peter Kamau</strong><span>Parent – Boarder</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"I love my school! The science lab is amazing and sports are so much fun. My friends and teachers make every day exciting. I want to be a doctor and Shalom is helping me get there."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">AN</div><div class="author-info"><strong>Amina Njeri</strong><span>Student – Grade 9</span></div></div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <blockquote>"The Christian foundation at Shalom is what made us choose the school. Our children are not just learning academics — they're growing into people of integrity and faith. We highly recommend it."</blockquote>
+        <div class="testimonial-author"><div class="author-avatar">GW</div><div class="author-info"><strong>Grace & David Wainaina</strong><span>Parents</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news" class="section section-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag">News & Events</div>
+      <h2>Latest From Our School</h2>
+      <p>Stay up to date with what's happening at Shalom Schools Naro Moru.</p>
+    </div>
+    <div class="grid-3">
+      <div class="news-card reveal">
+        <div class="news-img">🏆</div>
+        <div class="news-body">
+          <div class="news-date">May 2025</div>
+          <h3>Shalom Wins Regional Science Fair First Place</h3>
+          <p>Our Grade 9 students impressed judges with an innovative clean-water project, claiming top honors at the regional CBC Science Fair.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.1s">
+        <div class="news-img">📝</div>
+        <div class="news-body">
+          <div class="news-date">April 2025</div>
+          <h3>Term 2 Admissions Now Open — Enroll Today</h3>
+          <p>We are accepting applications for Term 2 across all junior secondary grades. Limited boarding spaces available — apply early.</p>
+          <a href="#admissions" class="read-more">Apply Now →</a>
+        </div>
+      </div>
+      <div class="news-card reveal" style="transition-delay:.2s">
+        <div class="news-img">⚽</div>
+        <div class="news-body">
+          <div class="news-date">March 2025</div>
+          <h3>Annual Sports Day — A Day of Triumph and Spirit</h3>
+          <p>Students and staff celebrated our annual sports day with athletics, team games, and outstanding performances by learners across all houses.</p>
+          <a href="#" class="read-more">Read More →</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="section">
+  <div class="container" style="max-width:780px">
+    <div class="section-title reveal">
+      <div class="tag tag-teal">FAQ</div>
+      <h2>Frequently Asked Questions</h2>
+      <p>Everything you need to know before joining the Shalom family.</p>
+    </div>
+    <div class="reveal">
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>What curriculum does Shalom Schools follow?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Shalom Schools follows Kenya's Competency Based Curriculum (CBC) as mandated by the Kenya Institute of Curriculum Development (KICD). We offer Junior Secondary School (Grades 7–9) in full alignment with the national curriculum framework.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Does the school offer boarding facilities?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes! We offer full boarding facilities with a capacity of 350 students. Our dormitories are clean, secure, and supervised by trained matrons and patrons 24 hours a day. Boarders enjoy three balanced meals daily and structured evening preps.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>What are the school fees, and are payment plans available?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">We pride ourselves on offering quality education at affordable rates. Our fees are competitive within the region, and we offer flexible payment plans to accommodate different family situations. Please contact our admissions office at 0702 234 000 for the current fee structure.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>When are admissions open?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Admissions are ongoing throughout the academic year, subject to availability. We recommend applying as early as possible to secure a place, especially for boarding. Submit your application online or visit us in person at our campus in Naromoru.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>Is the school accredited by the government?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Yes. Shalom Schools is a fully accredited educational institution registered with the Ministry of Education, Kenya. All our teachers are TSC-registered professionals committed to delivering quality education.</div></div>
+      </div>
+      <div class="faq-item">
+        <button class="faq-q" aria-expanded="false"><span>How does the school incorporate Religious values?</span><span class="arrow">▾</span></button>
+        <div class="faq-a"><div class="faq-a-inner">Our Religious foundation is woven into daily school life through morning devotions, church/Mosque services, Religious Education classes, and pastoral care. We cultivate integrity, compassion, and servant leadership in every learner — complementing academic excellence with strong moral character.</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="section section-alt">
+  <div class="container">
+    <div class="section-title reveal">
+      <div class="tag">Contact Us</div>
+      <h2>Get In Touch With Us</h2>
+      <p>We'd love to hear from you. Reach out to our team for any inquiries about admissions, fees, or school life.</p>
+    </div>
+    <div class="contact-layout">
+      <div class="contact-info-card reveal">
+        <h3>Contact Information</h3>
+        <div class="contact-item">
+          <div class="ci-icon">📞</div>
+          <div class="ci-text"><strong>Phone</strong><span>0702 234 000</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">✉️</div>
+          <div class="ci-text"><strong>Email</strong><span>info@shalomschoolsnaromoru.ac.ke</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">📍</div>
+          <div class="ci-text"><strong>Address</strong><span>P.O Box 312-10105<br>Naromoru, Kenya</span></div>
+        </div>
+        <div class="contact-item">
+          <div class="ci-icon">🕐</div>
+          <div class="ci-text"><strong>Office Hours</strong><span>Mon–Fri: 7:30 AM – 5:00 PM<br>Sat: 8:00 AM – 12:00 PM</span></div>
+        </div>
+        <div class="social-links">
+          <a href="#" class="social-link" title="Facebook">📘</a>
+          <a href="#" class="social-link" title="Twitter/X">🐦</a>
+          <a href="#" class="social-link" title="Instagram">📸</a>
+          <a href="#" class="social-link" title="YouTube">▶️</a>
+          <a href="https://wa.me/254702234000" class="social-link" title="WhatsApp">💬</a>
+        </div>
+        <div class="map-placeholder">
+          <span>🗺️</span>
+          <span>Naromoru, Nyeri County, Kenya</span>
+          <a href="https://maps.google.com/?q=Naromoru+Kenya" target="_blank" style="color:rgba(255,255,255,.6);font-size:.78rem">Open in Google Maps →</a>
+        </div>
+      </div>
+      <div class="form-card reveal" style="transition-delay:.15s">
+        <h3>Send Us a Message</h3>
+        <div class="form-row">
+          <div class="form-group"><label>Your Name</label><input type="text" placeholder="Full name"></div>
+          <div class="form-group"><label>Phone Number</label><input type="tel" placeholder="07XX XXX XXX"></div>
+        </div>
+        <div class="form-group"><label>Email Address</label><input type="email" placeholder="yourname@email.com"></div>
+        <div class="form-group">
+          <label>Subject</label>
+          <select>
+            <option>Admissions Inquiry</option>
+            <option>Fees & Payment</option>
+            <option>Boarding Information</option>
+            <option>General Inquiry</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="form-group"><label>Your Message</label><textarea placeholder="How can we help you?"></textarea></div>
+        <button class="btn btn-teal" style="width:100%;justify-content:center" onclick="alert('Message sent! We will respond within 24 hours.')">Send Message →</button>
+        <p style="text-align:center;margin-top:20px;font-size:.82rem">Or chat with us on <a href="https://wa.me/254702234000" style="color:var(--teal);font-weight:600">WhatsApp →</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="container">
+    <div class="footer-grid">
+      <div class="footer-brand">
+        <div class="logo"><img src="logo.png" alt="Shalom Schools Logo"></div>
+        <h3>Shalom Schools, Kenya</h3>
+        <p>An accredited, Religious-based educational institution dedicated to nurturing academic excellence, discipline, and holistic learner development in Kenya.</p>
+        <span class="footer-motto">✦ Inspiring Excellence ✦</span>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#about">About Us</a></li>
+          <li><a href="#academics">Academics</a></li>
+          <li><a href="#boarding">Boarding</a></li>
+          <li><a href="#gallery">Gallery</a></li>
+          <li><a href="#admissions">Admissions</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Academics</h4>
+        <ul>
+          <li><a href="#academics">PP 1&2</a></li>
+          <li><a href="#academics">Grade 1-3</a></li>
+          <li><a href="#academics">Grade 4-6</a></li>
+          <li><a href="#academics">Grade 7-9</a></li>
+          <li><a href="#academics">CBC Curriculum</a></li>
+          <li><a href="#academics">ICT & Technology</a></li>
+          <li><a href="#academics">Sports & Arts</a></li>
+        </ul>
+      </div>
+      <div>
+        <h4>Newsletter</h4>
+        <p style="font-size:.875rem;margin-bottom:4px">Get school news and updates directly to your inbox.</p>
+        <div class="newsletter-form">
+          <input type="email" placeholder="your@email.com">
+          <button onclick="alert('Thank you for subscribing!')">Subscribe</button>
+        </div>
+        <div style="margin-top:24px">
+          <h4>Contact</h4>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:4px">📞 0702 234 000</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55);margin-bottom:4px">✉️ info@shalomschoolsnaromoru.ac.ke</p>
+          <p style="font-size:.82rem;color:rgba(255,255,255,.55)">📍 P.O Box 312-10105, Naromoru, Kenya</p>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2026 Shalom Schools. All rights reserved.</p>
+      <div class="footer-bottom-links">
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Use</a>
+        <a href="#">Safeguarding</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- WHATSAPP -->
+<a href="https://wa.me/254702234000" class="whatsapp-btn" target="_blank" title="Chat on WhatsApp">💬</a>
+
+<script>
+// NAVBAR scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 40);
+});
+
+// HAMBURGER
+const hamburger = document.getElementById('hamburger');
+const navMenu = document.getElementById('nav-menu');
+hamburger.addEventListener('click', () => navMenu.classList.toggle('open'));
+navMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => navMenu.classList.remove('open')));
+
+// SCROLL REVEAL
+const reveals = document.querySelectorAll('.reveal');
+const revealObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { e.target.classList.add('in-view'); revealObserver.unobserve(e.target); }});
+}, { threshold: 0.12 });
+reveals.forEach(el => revealObserver.observe(el));
+
+// ANIMATED COUNTERS
+function animateCounter(el) {
+  const target = +el.dataset.target;
+  const duration = 2000;
+  const step = target / (duration / 16);
+  let current = 0;
+  const update = () => {
+    current = Math.min(current + step, target);
+    el.textContent = Math.floor(current).toLocaleString();
+    if (current < target) requestAnimationFrame(update);
+  };
+  requestAnimationFrame(update);
+}
+const counterObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => { if(e.isIntersecting) { animateCounter(e.target); counterObserver.unobserve(e.target); }});
+}, { threshold: 0.3 });
+document.querySelectorAll('.counter').forEach(el => counterObserver.observe(el));
+
+// FAQ ACCORDION
+document.querySelectorAll('.faq-q').forEach(btn => {
+  btn.addEventListener('click', () => {
+    const expanded = btn.getAttribute('aria-expanded') === 'true';
+    document.querySelectorAll('.faq-q').forEach(b => {
+      b.setAttribute('aria-expanded','false');
+      b.nextElementSibling.style.maxHeight = '0';
+    });
+    if (!expanded) {
+      btn.setAttribute('aria-expanded','true');
+      const panel = btn.nextElementSibling;
+      panel.style.maxHeight = panel.scrollHeight + 'px';
+    }
+  });
+});
+
+// SMOOTH ACTIVE NAV
+const sections = document.querySelectorAll('section[id]');
+const navLinks = document.querySelectorAll('nav ul li a');
+const sectionObserver = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if(e.isIntersecting) {
+      navLinks.forEach(a => a.style.fontWeight = a.getAttribute('href') === '#'+e.target.id ? '700' : '500');
+    }
+  });
+}, { threshold: 0.4 });
+sections.forEach(s => sectionObserver.observe(s));
+</script>
+</body>
+</html>
